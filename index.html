@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>عيد ميلاد سعيد 🎂</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    overflow:hidden;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#0d0d0d,#240046,#3c096c);
+    color:white;
+}
+
+/* زر البداية */
+.start-screen{
+    position:fixed;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0d0d0d,#240046,#3c096c);
+    z-index:999;
+}
+
+.start-screen button{
+    padding:15px 25px;
+    font-size:20px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    background:#ffeb3b;
+    font-weight:bold;
+}
+
+/* إخفاء التصميم */
+.hidden{
+    display:none;
+}
+
+/* النجوم */
+.stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:-1;
+}
+
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:0.2;}
+    to{opacity:1;}
+}
+
+/* الكيكة */
+.main-container{
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+}
+
+.canvas{
+    position:relative;
+    width:250px;
+    height:350px;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    align-items:center;
+}
+
+.layer{
+    position:relative;
+    border-radius:15px;
+    transform:translateY(-1000px);
+    animation:dropIn 0.8s forwards;
+}
+
+.layer-bottom{
+    width:220px;
+    height:80px;
+    background:#3e2723;
+    animation-delay:0.5s;
+}
+
+.layer-middle{
+    width:180px;
+    height:65px;
+    background:#5d4037;
+    animation-delay:1.2s;
+}
+
+.layer-top{
+    width:140px;
+    height:55px;
+    background:#7b1fa2;
+    animation-delay:1.8s;
+}
+
+@keyframes dropIn{
+    to{transform:translateY(0);}
+}
+
+/* الشموع */
+.candles-group{
+    position:absolute;
+    bottom:190px;
+    display:flex;
+    gap:12px;
+    animation:dropIn 1s forwards;
+    animation-delay:2.5s;
+}
+
+.number{
+    font-size:60px;
+    font-weight:bold;
+    color:#ffeb3b;
+}
+
+.flame{
+    width:12px;
+    height:26px;
+    background:linear-gradient(#fff,#ff0,#f80,#f00);
+    border-radius:50%;
+    animation:flameMove 0.6s infinite alternate;
+}
+
+@keyframes flameMove{
+    from{transform:scale(1);}
+    to{transform:scale(1.1);}
+}
+
+/* الرسالة (نفس رسالتك بدون تغيير) */
+.message-box{
+    text-align:center;
+    margin-top:30px;
+    opacity:0;
+    animation:fadeIn 1.5s forwards;
+    animation-delay:4s;
+}
+
+@keyframes fadeIn{
+    to{opacity:1;}
+}
+
+.message-box h1{
+    font-size:35px;
+    margin-bottom:15px;
+}
+
+.message-box p{
+    font-size:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- زر البداية فقط -->
+<div class="start-screen" id="start">
+    <button onclick="startDesign()">🎁 اضغط هنا</button>
+</div>
+
+<!-- التصميم -->
+<div id="design" class="hidden">
+
+    <div class="stars"></div>
+
+    <div class="main-container">
+
+        <div class="canvas">
+
+            <div class="candles-group">
+
+                <div>
+                    <div class="flame"></div>
+                    <div class="number">0</div>
+                </div>
+
+                <div>
+                    <div class="flame"></div>
+                    <div class="number">2</div>
+                </div>
+
+            </div>
+
+            <div class="layer layer-top"></div>
+            <div class="layer layer-middle"></div>
+            <div class="layer layer-bottom"></div>
+
+        </div>
+
+    </div>
+
+    <!-- 👇 نفس رسالتك الأصلية بدون أي تعديل -->
+    <div class="message-box">
+
+        <h1>🎂 يومك المميز بدا يا اسطورتي 🎂</h1>
+
+        <p>
+            كل عام وأنت بخير 🤍<br>
+            الله يحقق لك كل اللي تتمناه،<br>
+            ويكتب لك الخير والتوفيق والسعادة في كل خطوة ✨<br><br>
+
+            
+           بس اسعى وراح تحصل ثمرة سعيك و أنت قدها وقدود💪<br>
+            <strong>ما في شيء مستحيل في ذي الدنيا</strong>
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+// تشغيل التصميم
+function startDesign(){
+    document.getElementById("start").style.display="none";
+    document.getElementById("design").classList.remove("hidden");
+
+    const stars = document.querySelector('.stars');
+
+    for(let i=0;i<120;i++){
+        let s = document.createElement('div');
+        s.className="star";
+        s.style.top=Math.random()*100+"%";
+        s.style.left=Math.random()*100+"%";
+        stars.appendChild(s);
+    }
+}
+
+</script>
+
+</body>
+</html>
